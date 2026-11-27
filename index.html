@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Паллеты — план укладки</title>
+<style>
+:root{font:14px/1.45 system-ui,sans-serif;color:#24382f;background:#f2f4ef;accent-color:#216249;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea{border:1px solid #adb9ad;border-radius:6px;background:#fff;padding:8px}button{cursor:pointer}button:hover{background:#e6ede4}button:disabled{opacity:.45;cursor:default}.primary{background:#216249;color:#fff;border-color:#216249}.primary:hover{background:#184b37}:focus-visible{outline:3px solid #be7924;outline-offset:2px}::selection{background:#c6ddc7}input{min-width:0;caret-color:#216249}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.025em}h2{font-size:16px;margin-bottom:12px}.hint{font-size:12px;color:#4a6051;line-height:1.6}.top{height:64px;padding:0 24px;background:#233e31;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px}.top span{font-size:12px;color:#d1dfd0}.app{display:grid;grid-template-columns:minmax(340px,30fr) minmax(0,70fr);height:calc(100dvh - 64px)}.sidebar{min-width:0;overflow:auto;padding:20px;border-right:1px solid #cad4c7;scrollbar-color:#829582 #edf1e9;scrollbar-width:thin}.section{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #cad4c7}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:flex;flex-direction:column;gap:5px;font-size:12px}label.check{flex-direction:row;align-items:center;margin:12px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tablewrap{overflow:auto;max-height:270px;scrollbar-color:#829582 #edf1e9}table{border-collapse:collapse;white-space:nowrap;width:100%}th{font-size:11px;color:#4a6051;text-align:left;font-weight:600;padding:6px 4px}td{border-top:1px solid #d4ddd0;padding:5px 4px}td input{width:72px;padding:6px}td:nth-child(2) input{width:130px}td input[type=checkbox]{width:24px}.delete{padding:5px 8px}#message{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0;font-size:12px}#message.error{color:#9b301d}#status{font-size:12px;color:#405747}#boxlist{padding-left:22px;font-size:12px;max-height:300px;overflow:auto}#boxlist li{overflow-wrap:anywhere;padding:6px 0;border-bottom:1px solid #d8dfd3}#boxlist li.future{opacity:.45}.swatch{display:inline-block;width:11px;height:11px;border:1px solid #1f2b23;margin-right:6px}.scenearea{min-width:0;display:flex;flex-direction:column;padding:18px;gap:12px;overflow:hidden}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#summary{font-size:13px;flex:1;text-align:right}#viewport{flex:1;min-height:300px;position:relative;background:#e7ece3;border:1px solid #cbd5c6;border-radius:8px;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#sceneNote{position:absolute;left:14px;bottom:12px;right:14px;font-size:12px;color:#3e5546;pointer-events:none}#tooltip{position:absolute;background:#213a2e;color:white;border-radius:5px;padding:8px 10px;max-width:250px;font-size:12px;white-space:pre-line;pointer-events:none;z-index:2}#tooltip[hidden]{display:none}.steps{display:flex;gap:10px;align-items:center}#step{flex:1;min-width:50px}#instruction{min-height:42px;font-size:13px}dialog{width:min(850px,94vw);max-height:90vh;border:1px solid #9dab98;border-radius:10px;padding:24px;background:#f7f8f3;color:#24382f;box-shadow:0 16px 60px #182b2340}dialog::backdrop{background:#172b2370}dialog textarea{display:block;width:100%;height:240px;margin:12px 0;white-space:pre}#importError{color:#9b301d;white-space:pre-line;font-size:12px}#cancel{display:none}button[hidden]{display:none!important}@media(max-width:900px){.app{height:auto;grid-template-columns:1fr}.sidebar{overflow:visible;border-right:0;padding:16px}.scenearea{padding:16px;min-height:620px}#viewport{min-height:400px}.top{padding:0 16px}.top span{display:none}#summary{text-align:left;flex-basis:100%}}@media(max-width:450px){.steps{flex-wrap:wrap}#step{order:3;flex-basis:100%}.scenearea{min-height:600px}.toolbar button{padding:7px}dialog{padding:16px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top"><h1>Паллеты · план укладки</h1><span>Расчёт в браузере · без серверной части</span></header>
+<main class="app">
+<aside class="sidebar">
+<section class="section"><h2>Параметры паллеты</h2>
+<div class="fields"><label>Длина, мм<input id="length" type="number" min="1" value="1200"></label><label>Ширина, мм<input id="width" type="number" min="1" value="800"></label><label>Высота груза, мм<input id="max_height" type="number" min="1" value="1800"></label><label>Макс. вес груза, кг<input id="max_weight" type="number" min="0.001" value="1000"></label></div>
+<label class="check"><input id="weightOn" type="checkbox" checked>Учитывать ограничение веса</label>
+<p class="hint">Высота и вес относятся к грузу, без поддона. Поворот только горизонтальный. Опора от 75%. На хрупкий груз ничего не ставится.</p></section>
+<section class="section"><h2>Коробки заказа</h2><p class="hint">Одна единица количества — одна физическая коробка. Размеры в мм, вес одной коробки в кг. Таблица прокручивается вправо.</p>
+<div class="actions"><button id="paste">Вставить из Excel / 1С</button><button id="demo">Демо</button></div>
+<div class="tablewrap"><table><thead><tr><th>Артикул</th><th>Название</th><th>Длина</th><th>Ширина</th><th>Высота</th><th>Вес</th><th>Кол-во</th><th>Хрупкое</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+<div class="actions"><button id="add">Добавить коробку</button><button class="primary" id="calculate">Рассчитать</button><button id="cancel">Остановить</button></div>
+<p id="status" role="status" aria-live="polite"></p><div id="message" role="alert"></div>
+<div class="actions"><button id="export" disabled>Скачать результат JSON</button></div>
+<p class="hint">До 500 коробок, 100 артикулов. Неизвестный вес — 0. Эвристика проверяет несколько вариантов, но не гарантирует минимум паллет. Прочность тары и крепление груза не моделируются.</p></section>
+<section><h2>Порядок сборки</h2><ol id="boxlist"></ol></section>
+</aside>
+<section class="scenearea" aria-label="План паллеты">
+<div class="toolbar"><label>Паллета<select id="palletSelect" disabled><option>Нет расчёта</option></select></label><button id="iso">Изометрия</button><button id="topView">Сверху</button><div id="summary">Ожидание расчёта</div></div>
+<div id="viewport"><div id="tooltip" role="tooltip" hidden></div><div id="sceneNote">Вращение — мышью · Масштаб — колесом · Перемещение — правой кнопкой</div></div>
+<div class="steps"><button id="back" disabled>Шаг назад</button><input id="step" aria-label="Шаг сборки" type="range" min="0" max="0" value="0" disabled><button id="next" disabled>Шаг вперёд</button><span id="counter">0 / 0</span></div>
+<div id="instruction" aria-live="polite">Загружается демонстрационный заказ…</div>
+<p class="hint">X — длина, Y — ширина, Z — вверх от настила. В Three.js вертикаль Z отображается по оси Y. Проверьте план перед сборкой; при зазорах в настиле используйте сплошной опорный лист.</p>
+</section></main>
+<dialog id="importDialog" aria-labelledby="importTitle"><h2 id="importTitle">Вставить таблицу</h2><p class="hint">8 колонок: Артикул; Название; Длина; Ширина; Высота; Вес; Количество; Хрупкое.<br>Допустимы 7 колонок с общим артикулом/названием. Разделитель — табуляция или «;». Заголовок необязателен. Десятичная запятая поддерживается. Хрупкое: Да/Нет, true/false, 1/0.</p>
+<textarea id="pasteText" aria-label="Строки из Excel или 1С" placeholder="art-01;Сок;400;300;250;12,5;10;Нет"></textarea><label class="check"><input type="checkbox" id="replaceRows" checked>Заменить текущую таблицу</label><div id="importError" role="alert"></div><div class="actions"><button id="importApply" class="primary">Импортировать</button><button id="importClose">Отмена</button></div></dialog>
+<script id="packing">
+// Pure algorithm, also executed inside a Web Worker. API coordinates: Z up.
+function solveOrder(raw, progress = () => {}, validateOnly = false) {
+  const E = 1e-7, cap = 500;
+  const num = (v, name, zero = false) => {
+    if (typeof v !== 'number' || !Number.isFinite(v) || v > 1e6 || (zero ? v < 0 : v <= 0)) throw Error('Некорректное число: ' + name);
+    return v;
+  };
+  if (!raw || !raw.pallet || !Array.isArray(raw.items) || !raw.items.length || raw.items.length > 100) throw Error('Нужны паллета и от 1 до 100 позиций.');
+  const p = {length:num(raw.pallet.length,'длина паллеты'),width:num(raw.pallet.width,'ширина паллеты'),max_height:num(raw.pallet.max_height,'высота груза'),max_weight:raw.pallet.max_weight == null ? null : num(raw.pallet.max_weight,'максимальный вес')};
+  const normalized = [], ids = new Map(); let count = 0;
+  for (const r of raw.items) {
+    const id = String(r.id ?? '').trim(), name = String(r.name ?? r.id ?? '').trim();
+    if (!id || id.length > 100 || !name || name.length > 200) throw Error('Нужны артикул до 100 и название до 200 символов.');
+    const b = {id,name,length:num(r.length,id+' длина'),width:num(r.width,id+' ширина'),height:num(r.height,id+' высота'),weight:num(r.weight ?? 0,id+' вес',true),quantity:r.quantity,is_fragile:r.is_fragile ?? false};
+    if (!Number.isInteger(b.quantity) || b.quantity <= 0) throw Error(id+': количество коробок должно быть положительным целым.');
+    if (typeof b.is_fragile !== 'boolean') throw Error(id+': is_fragile должен быть true или false.');
+    count += b.quantity; if (count > cap) throw Error('Не более '+cap+' коробок за расчёт.');
+    if (ids.has(id)) {
+      const old = ids.get(id);
+      if (['length','width','height','weight','is_fragile'].some(k => old[k] !== b[k])) throw Error(id+': один артикул имеет разные физические свойства. Задайте разные ID упаковок.');
+      old.quantity += b.quantity;
+    } else {ids.set(id,b); normalized.push(b);}
+  }
+  const order = {pallet:p, items:normalized}, unplaced = [], units = [];
+  if (validateOnly) return order;
+  for (const b of normalized) {
+    const fit = b.height <= p.max_height+E && ((b.length <= p.length+E && b.width <= p.width+E) || (b.width <= p.length+E && b.length <= p.width+E));
+    const reason = !fit ? 'Габариты превышают размер паллеты' : p.max_weight !== null && b.weight > p.max_weight+E ? 'Вес коробки превышает лимит паллеты' : '';
+    if (reason) {unplaced.push({id:b.id,quantity:b.quantity,reason});continue;}
+    for(let i=1;i<=b.quantity;i++) units.push({...b,quantity:undefined,instance:i});
+  }
+  function overlap(a,b) {return [Math.min(a.x+a.length,b.x+b.length)-Math.max(a.x,b.x),Math.min(a.y+a.width,b.y+b.width)-Math.max(a.y,b.y)];}
+  function support(a, boxes) {
+    let area=0, center=a.z===0;
+    for(const b of boxes) {
+      const [dx,dy]=overlap(a,b); if(dx<=E || dy<=E)continue;
+      if(Math.min(a.z+a.height,b.z+b.height)-Math.max(a.z,b.z)>E)return -1;
+      // No boxes anywhere above a fragile footprint, even over an air gap.
+      if((b.is_fragile && a.z>=b.z+b.height-E) || (a.is_fragile && b.z>=a.z+a.height-E))return -1;
+      if(Math.abs(b.z+b.height-a.z)<=E) {
+        if(b.is_fragile || a.weight>b.weight+E)return -1;
+        area+=dx*dy; // Coplanar support faces have disjoint interiors.
+        const cx=a.x+a.length/2,cy=a.y+a.width/2;
+        center ||= cx>=b.x-E && cx<=b.x+b.length+E && cy>=b.y-E && cy<=b.y+b.width+E;
+      }
+    }
+    const ratio=a.z===0?1:Math.min(1,area/(a.length*a.width));
+    return ratio>=.75-E && center ? ratio : -1;
+  }
+  const lexLess=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]<b[i]-E)return true;if(a[i]>b[i]+E)return false;}return false;};
+  function position(unit, boxes, mode) {
+    const zs=[...new Set([0,...boxes.filter(b=>!b.is_fragile).map(b=>b.z+b.height)])].sort((a,b)=>a-b);
+    const orientations=unit.length===unit.width?[[unit.length,unit.width,false]]:[[unit.length,unit.width,false],[unit.width,unit.length,true]];
+    for(const z of zs) {
+      if(z+unit.height>p.max_height+E)continue;
+      let best=null,bestScore=null;
+      for(const [l,w,rotated] of orientations) {
+        if(l>p.length+E || w>p.width+E)continue;
+        const xs=new Set([0,p.length-l]),ys=new Set([0,p.width-w]);
+        for(const b of boxes) {for(const x of [b.x,b.x+b.length,b.x-l,b.x+b.length-l])xs.add(x);for(const y of [b.y,b.y+b.width,b.y-w,b.y+b.width-w])ys.add(y);}
+        const X=[...xs].filter(x=>x>=-E&&x+l<=p.length+E).sort((a,b)=>a-b),Y=[...ys].filter(y=>y>=-E&&y+w<=p.width+E).sort((a,b)=>a-b);
+        for(const y of Y)for(const x of X) {
+          const a={...unit,x:Math.max(0,x),y:Math.max(0,y),z,length:l,width:w,rotated};
+          const ratio=support(a,boxes);if(ratio<0)continue;
+          const waste=p.length*p.width-Math.floor((p.length+E)/l)*Math.floor((p.width+E)/w)*l*w;
+          const score=mode%2===0?[y,x,waste,-ratio]:[x,y,waste,-ratio];
+          if(!best || lexLess(score,bestScore)){a.support_ratio=ratio;best=a;bestScore=score;}
+        }
+      }
+      if(best)return best;
+    }
+    return null;
+  }
+  let winner=null,winnerScore=null;
+  // Multi-start: both scan directions and two size priorities; mass first in all.
+  const attempts=units.length>150?2:4;
+  for(let mode=0;mode<attempts;mode++) {
+    const sorted=[...units].sort((a,b)=>Number(a.is_fragile)-Number(b.is_fragile) || b.weight-a.weight || (mode<2?b.length*b.width-a.length*a.width:b.length*b.width*b.height-a.length*a.width*a.height) || b.height-a.height || a.id.localeCompare(b.id) || a.instance-b.instance);
+    const pallets=[];let done=0;
+    for(const u of sorted) {
+      let found=null,target=null;
+      for(const pallet of pallets) {
+        if(p.max_weight!==null && pallet.total_weight+u.weight>p.max_weight+E)continue;
+        found=position(u,pallet.boxes,mode);if(found){target=pallet;break;}
+      }
+      if(!found){target={boxes:[],total_weight:0};found=position(u,[],mode);if(!found)throw Error('Внутренняя ошибка размещения '+u.id);pallets.push(target);}
+      found.step=target.boxes.length+1;target.boxes.push(found);target.total_weight+=u.weight;
+      if(++done%10===0)progress({attempt:mode+1,attempts,done,total:units.length});
+    }
+    for(let i=0;i<pallets.length;i++) {
+      const t=pallets[i];t.id=i+1;t.used_height=Math.max(...t.boxes.map(b=>b.z+b.height));
+      t.volume_utilization=100*t.boxes.reduce((s,b)=>s+b.length*b.width*b.height,0)/(p.length*p.width*p.max_height);
+    }
+    const score=[pallets.length,pallets.reduce((s,t)=>s+t.used_height,0)];
+    if(!winner || lexLess(score,winnerScore)){winner=pallets;winnerScore=score;}
+  }
+  return {order,pallet:p,pallets:winner,unplaced,packed_count:units.length,algorithm:'Face-coordinate multi-start, 75% support, center over support, Z-up'};
+}
+function tableNumber(s){return Number(String(s).replace(/[\s\u00a0]/g,'').replace(',','.'));}
+function parseTableText(text) {
+  const delimiter=text.includes('\t')?'\t':';',rows=[];let row=[],cell='',quoted=false;
+  text=text.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  for(let i=0;i<=text.length;i++) {
+    const ch=i===text.length?'\n':text[i];
+    if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else if(quoted||!cell.length)quoted=!quoted;else cell+=ch;}
+    else if(ch===delimiter&&!quoted){row.push(cell.trim());cell='';}
+    else if(ch==='\n'&&!quoted){row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell='';}
+    else cell+=ch;
+  }
+  if(quoted)throw Error('Незакрытая кавычка в таблице.');
+  if(rows.length && /^(артикул|артикул\s*\/\s*название|id|sku|код)$/i.test(rows[0][0]))rows.shift();
+  if(!rows.length)throw Error('Вставьте хотя бы одну строку.');
+  return rows.map((r,i)=>{
+    if(r.length!==7 && r.length!==8)throw Error('Строка '+(i+1)+': требуется 7 или 8 колонок, получено '+r.length+'.');
+    if(r.length===7)r=[r[0],r[0],...r.slice(1)];
+    const f=r[7].toLowerCase();if(!['','0','1','да','нет','true','false','истина','ложь'].includes(f))throw Error('Строка '+(i+1)+': неизвестное значение Хрупкое.');
+    for(const j of [2,3,4,6])if(!r[j])throw Error('Строка '+(i+1)+': пустые размеры или количество.');
+    return {id:r[0],name:r[1]||r[0],length:tableNumber(r[2]),width:tableNumber(r[3]),height:tableNumber(r[4]),weight:r[5]?tableNumber(r[5]):0,quantity:tableNumber(r[6]),is_fragile:['1','да','true','истина'].includes(f)};
+  });
+}
+function decodeOrder(encoded) {
+  if(encoded.length>200000)throw Error('Данные в URL слишком велики. Используйте вставку таблицы.');
+  let s=encoded.replace(/ /g,'+').replace(/-/g,'+').replace(/_/g,'/');
+  s+='='.repeat((4-s.length%4)%4);
+  const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);let result=null,worker=null,generation=0,dirty=false;
+window.sceneUpdate=()=>{};window.sceneCamera=()=>{};
+const demo={pallet:{length:1200,width:800,max_height:1800,max_weight:1000},items:[
+{id:'paint',name:'Краска — тяжёлый короб',length:400,width:300,height:300,weight:22,quantity:12,is_fragile:false},
+{id:'tools',name:'Инструмент',length:600,width:400,height:250,weight:12,quantity:6,is_fragile:false},
+{id:'rollers',name:'Валики',length:400,width:400,height:350,weight:4,quantity:8,is_fragile:false},
+{id:'glass',name:'Хрупкие комплектующие',length:400,width:300,height:250,weight:2,quantity:4,is_fragile:true},
+{id:'foam',name:'Лёгкий хрупкий товар',length:600,width:400,height:300,weight:1,quantity:3,is_fragile:true}]};
+function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':'';}
+function row(item={id:'box-'+Date.now()+'-'+$('items').children.length,name:'Коробка',length:400,width:300,height:250,weight:0,quantity:1,is_fragile:false}) {
+ const tr=document.createElement('tr');for(const k of ['id','name','length','width','height','weight','quantity','is_fragile']){const td=document.createElement('td'),el=document.createElement('input');el.dataset.key=k;el.setAttribute('aria-label',k);el.type=k==='is_fragile'?'checkbox':['id','name'].includes(k)?'text':'number';if(el.type==='checkbox')el.checked=item[k];else{el.value=item[k];if(el.type==='number'){el.min=k==='weight'?0:1;el.step=k==='quantity'?1:'any';}}td.append(el);tr.append(td);}const td=document.createElement('td'),b=document.createElement('button');b.textContent='Удалить';b.className='delete';b.onclick=()=>{tr.remove();markDirty();};td.append(b);tr.append(td);$('items').append(tr);
+}
+function readOrder(){const pallet={};for(const k of ['length','width','max_height'])pallet[k]=Number($(k).value);pallet.max_weight=$('weightOn').checked?Number($('max_weight').value):null;const items=[...$('items').children].map(tr=>Object.fromEntries([...tr.querySelectorAll('input')].map(e=>[e.dataset.key,e.type==='checkbox'?e.checked:e.type==='number'?Number(e.value):e.value.trim()])));return {pallet,items};}
+function setOrder(order){if(!order?.pallet||!Array.isArray(order.items))throw Error('Нужны поля pallet и items.');for(const k of ['length','width','max_height'])$(k).value=order.pallet[k]??'';$('weightOn').checked=order.pallet.max_weight!=null;$('max_weight').value=order.pallet.max_weight??1000;$('max_weight').disabled=!$('weightOn').checked;$('items').replaceChildren();order.items.forEach(row);}
+function markDirty(){dirty=true;if(worker){worker.terminate();worker=null;generation++;busy(false);}$('export').disabled=true;$('status').textContent='Заказ изменён. Выполните расчёт заново; схема показывает предыдущий результат.';}
+function busy(value){$('calculate').disabled=value;$('cancel').style.display=value?'inline-block':'none';}
+function calculate(){const order=readOrder(),token=++generation;if(worker)worker.terminate();worker=null;busy(true);message('');$('status').textContent='Поиск вариантов укладки…';
+ const finish=data=>{if(token!==generation)return;busy(false);worker?.terminate();worker=null;result=data;dirty=false;showResult();};
+ const fail=e=>{if(token!==generation)return;busy(false);worker?.terminate();worker=null;message('Расчёт не выполнен: '+e.message,true);$('status').textContent='Исправьте данные и повторите расчёт.';};
+ try{const code='const solveOrder='+solveOrder.toString()+';onmessage=e=>{try{postMessage({result:solveOrder(e.data,p=>postMessage({progress:p}))})}catch(e){postMessage({error:e.message})}}';const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}worker.onmessage=e=>{if(token!==generation)return;if(e.data.progress){const p=e.data.progress;$('status').textContent=`Вариант ${p.attempt}/${p.attempts}: ${p.done}/${p.total} коробок`;}else if(e.data.error)fail(Error(e.data.error));else finish(e.data.result);};worker.onerror=()=>fail(Error('Не удалось запустить фоновый расчёт. Откройте файл в актуальном браузере.'));worker.postMessage(order);}catch(e){fail(e);}
+}
+function current(){return result?.pallets[Number($('palletSelect').value)];}
+function color(id){const ids=result?.order.items.map(b=>b.id)||[];return `hsl(${(25+Math.max(0,ids.indexOf(id))*137.508)%360},52%,54%)`;}
+window.boxColor=color;
+function showResult(){const select=$('palletSelect');select.replaceChildren();result.pallets.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1} из ${result.pallets.length}`;select.append(o);});select.disabled=!result.pallets.length;$('export').disabled=false;$('status').textContent=`Коробок: ${result.packed_count}. Паллет: ${result.pallets.length}.`;message(result.unplaced.map(b=>`${b.id}: не размещено ${b.quantity} шт. — ${b.reason}`).join('\n'),result.unplaced.length>0);selectPallet();}
+function selectPallet(){const p=current();$('step').max=p?.boxes.length||0;$('step').value=$('step').max;$('step').disabled=!p;render();window.sceneUpdate(true);}
+function render(){const p=current(),n=Number($('step').value);$('counter').textContent=`${n} / ${p?.boxes.length||0}`;$('back').disabled=!p||!n;$('next').disabled=!p||n>=p.boxes.length;$('summary').textContent=p?`${p.total_weight.toLocaleString('ru-RU',{maximumFractionDigits:2})} кг · высота ${p.used_height} мм · объём ${p.volume_utilization.toFixed(1)}%`:'Нет размещённых коробок';$('boxlist').replaceChildren();for(const b of p?.boxes||[]){const li=document.createElement('li'),sw=document.createElement('span');sw.className='swatch';sw.style.background=color(b.id);li.className=b.step>n?'future':'';li.append(sw,document.createTextNode(`${b.name} (${b.id} #${b.instance})${b.is_fragile?' · Хрупкое':''}`),document.createElement('br'),document.createTextNode(`${b.length}×${b.width}×${b.height} мм · ${b.weight} кг · X=${b.x}, Y=${b.y}, Z=${b.z} · опора ${Math.round(b.support_ratio*100)}%`));$('boxlist').append(li);}const b=p?.boxes[n-1];$('instruction').textContent=b?`Шаг ${n}. ${b.name} #${b.instance}: X=${b.x}, Y=${b.y}, Z=${b.z} мм. Основание ${b.length}×${b.width} мм${b.rotated?' — повернуть на 90°':''}.${b.is_fragile?' Хрупкое: ничего сверху.':''}`:p?'Пустой поддон. Начните с первого шага.':'Нет коробок для отображения.';window.sceneUpdate(false);}
+$('calculate').onclick=calculate;$('add').onclick=()=>{row();markDirty();};$('demo').onclick=()=>{setOrder(demo);calculate();};$('weightOn').onchange=()=>{$('max_weight').disabled=!$('weightOn').checked;markDirty();};$('items').addEventListener('input',markDirty);for(const k of ['length','width','max_height','max_weight'])$(k).addEventListener('input',markDirty);
+$('cancel').onclick=()=>{generation++;worker?.terminate();worker=null;busy(false);$('status').textContent='Расчёт остановлен.';};$('palletSelect').onchange=selectPallet;$('step').oninput=render;$('back').onclick=()=>{$('step').value=Number($('step').value)-1;render();};$('next').onclick=()=>{$('step').value=Number($('step').value)+1;render();};$('iso').onclick=()=>window.sceneCamera(false);$('topView').onclick=()=>window.sceneCamera(true);
+$('export').onclick=()=>{if(!result||dirty)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='pallet-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('paste').onclick=()=>{$('importError').textContent='';$('importDialog').showModal();$('pasteText').focus();};$('importClose').onclick=()=>$('importDialog').close();$('importApply').onclick=()=>{try{const incoming=parseTableText($('pasteText').value),base=readOrder(),items=$('replaceRows').checked?incoming:[...base.items,...incoming];solveOrder({...base,items},()=>{},true);setOrder({...base,items});$('importDialog').close();calculate();}catch(e){$('importError').textContent=e.message;}};
+try{const param=new URLSearchParams(location.search).get('data');if(param!==null){setOrder(decodeOrder(param));calculate();}else{setOrder(demo);calculate();}}catch(e){setOrder({pallet:demo.pallet,items:[]});message('Не удалось прочитать заказ из URL: '+e.message,true);$('instruction').textContent='Исправьте URL или загрузите демонстрационный заказ.';}
+</script>
+<script type="module">
+try {
+ const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+ const host=$('viewport'),scene=new THREE.Scene();scene.background=new THREE.Color('#e7ece3');const camera=new THREE.PerspectiveCamera(42,1,1,100000),renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+ scene.add(new THREE.HemisphereLight(0xffffff,0x68755e,2.6));const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(1500,2500,1200);scene.add(sun);const group=new THREE.Group();scene.add(group);let hitBoxes=[];
+ function cube(l,h,w,x,y,z,c,box=null){const geo=new THREE.BoxGeometry(l,h,w),mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,roughness:.85}));mesh.position.set(x,y,z);mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x101710})));if(box){mesh.userData.box=box;hitBoxes.push(mesh);}group.add(mesh);}
+ function clear(){hitBoxes=[];while(group.children.length){const o=group.children[0];o.traverse(c=>{c.geometry?.dispose();c.material?.dispose();});group.remove(o);}$('tooltip').hidden=true;}
+ window.sceneCamera=top=>{const p=current(),spec=result?.pallet||demo.pallet,L=spec.length,W=spec.width,H=p?.used_height||0,size=Math.max(L,W,H,500);controls.target.set(L/2,H/2,W/2);camera.up.set(0,1,0);camera.position.set(L/2+(top?0:size*1.45),H/2+size*(top?2.4:1.2),W/2+(top ? 0.01 : size*1.45));camera.near=size/10000;camera.far=size*30;camera.updateProjectionMatrix();controls.update();};
+ window.sceneUpdate=reset=>{clear();const spec=result?.pallet||demo.pallet,L=spec.length,W=spec.width;for(let i=0;i<5;i++)cube(L,22,W*.16,L/2,-11,(i+.5)*W/5,0xb99158);for(const x of [L*.12,L*.5,L*.88])for(const z of [W*.12,W*.5,W*.88])cube(L*.12,56,W*.15,x,-50,z,0xa17b48);for(const z of [W*.12,W*.5,W*.88])cube(L,22,W*.15,L/2,-89,z,0xb58a53);for(const b of current()?.boxes||[])if(b.step<=Number($('step').value))cube(b.length,b.height,b.width,b.x+b.length/2,b.z+b.height/2,b.y+b.width/2,window.boxColor(b.id),b);if(reset)window.sceneCamera(false);};
+ const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('pointermove',e=>{const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(hitBoxes,false)[0],tip=$('tooltip');tip.hidden=!hit;if(hit){const b=hit.object.userData.box;tip.textContent=`${b.name}\n${b.id} #${b.instance} · ${b.weight} кг\n${b.length}×${b.width}×${b.height} мм${b.is_fragile?' · Хрупкое':''}`;tip.style.left=Math.max(4,Math.min(e.clientX-rect.left+12,rect.width-260))+'px';tip.style.top=Math.max(4,Math.min(e.clientY-rect.top+12,rect.height-95))+'px';}});renderer.domElement.addEventListener('pointerleave',()=>{$('tooltip').hidden=true;});
+ new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);}).observe(host);window.sceneUpdate(true);renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+} catch(e) {$('sceneNote').textContent='3D недоступно: проверьте интернет для CDN и WebGL. Расчёт, координаты и экспорт работают.';console.error(e);}
+</script>
+</body></html>
