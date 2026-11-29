@@ -7,7 +7,7 @@
 <title>Паллеты — план укладки</title>
 <style>
 :root{font:14px/1.45 system-ui,sans-serif;color:#24382f;background:#f2f4ef;accent-color:#216249;font-variant-numeric:tabular-nums}
-*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea{border:1px solid #adb9ad;border-radius:6px;background:#fff;padding:8px}button{cursor:pointer}button:hover{background:#e6ede4}button:disabled{opacity:.45;cursor:default}.primary{background:#216249;color:#fff;border-color:#216249}.primary:hover{background:#184b37}:focus-visible{outline:3px solid #be7924;outline-offset:2px}::selection{background:#c6ddc7}input{min-width:0;caret-color:#216249}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.025em}h2{font-size:16px;margin-bottom:12px}.hint{font-size:12px;color:#4a6051;line-height:1.6}.top{height:64px;padding:0 24px;background:#233e31;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px}.top span{font-size:12px;color:#d1dfd0}.app{display:grid;grid-template-columns:minmax(820px,58fr) minmax(360px,42fr);height:calc(100dvh - 64px)}.sidebar{min-width:0;overflow:auto;padding:20px;border-right:1px solid #cad4c7;scrollbar-color:#829582 #edf1e9;scrollbar-width:thin}.section{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #cad4c7}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:flex;flex-direction:column;gap:5px;font-size:12px}label.check{flex-direction:row;align-items:center;margin:12px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tablewrap{overflow:auto;max-height:270px;scrollbar-color:#829582 #edf1e9}table{border-collapse:collapse;white-space:nowrap;width:100%;min-width:760px;table-layout:fixed}th:first-child{width:84px}th:nth-child(n+3):nth-child(-n+7){width:72px}th:nth-child(8){width:64px}th:last-child{width:72px}th{font-size:11px;color:#4a6051;text-align:left;font-weight:600;padding:6px 4px}td{border-top:1px solid #d4ddd0;padding:5px 4px}td input{width:100%;padding:6px}td input[type=checkbox]{width:24px}.delete{width:100%;padding:5px 4px;font-size:12px}#message{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0;font-size:12px}#message.error{color:#9b301d}#status{font-size:12px;color:#405747}#boxlist{padding-left:22px;font-size:12px;max-height:300px;overflow:auto}#boxlist li{overflow-wrap:anywhere;padding:6px 0;border-bottom:1px solid #d8dfd3}#boxlist li.future{opacity:.45}.swatch{display:inline-block;width:11px;height:11px;border:1px solid #1f2b23;margin-right:6px}.scenearea{min-width:0;display:flex;flex-direction:column;padding:18px;gap:12px;overflow:hidden}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#summary{font-size:13px;flex:1;text-align:right}#viewport{flex:1;min-height:300px;position:relative;background:#e7ece3;border:1px solid #cbd5c6;border-radius:8px;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#sceneNote{position:absolute;left:14px;bottom:12px;right:14px;font-size:12px;color:#3e5546;pointer-events:none}#tooltip{position:absolute;background:#213a2e;color:white;border-radius:5px;padding:8px 10px;max-width:250px;font-size:12px;white-space:pre-line;pointer-events:none;z-index:2}#tooltip[hidden]{display:none}.steps{display:flex;gap:10px;align-items:center}#step{flex:1;min-width:50px}#instruction{min-height:42px;font-size:13px}dialog{width:min(850px,94vw);max-height:90vh;border:1px solid #9dab98;border-radius:10px;padding:24px;background:#f7f8f3;color:#24382f;box-shadow:0 16px 60px #182b2340}dialog::backdrop{background:#172b2370}dialog textarea{display:block;width:100%;height:240px;margin:12px 0;white-space:pre}#importError{color:#9b301d;white-space:pre-line;font-size:12px}#cancel{display:none}button[hidden]{display:none!important}@media(max-width:1199px){.app{height:auto;grid-template-columns:1fr}.sidebar{overflow:visible;border-right:0;padding:16px}.scenearea{padding:16px;min-height:620px}#viewport{min-height:400px}.top{padding:0 16px}.top span{display:none}#summary{text-align:left;flex-basis:100%}}@media(max-width:450px){.steps{flex-wrap:wrap}#step{order:3;flex-basis:100%}.scenearea{min-height:600px}.toolbar button{padding:7px}dialog{padding:16px}}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea{border:1px solid #adb9ad;border-radius:6px;background:#fff;padding:8px}button{cursor:pointer}button:hover{background:#e6ede4}button:disabled{opacity:.45;cursor:default}.primary{background:#216249;color:#fff;border-color:#216249}.primary:hover{background:#184b37}:focus-visible{outline:3px solid #be7924;outline-offset:2px}::selection{background:#c6ddc7}input{min-width:0;caret-color:#216249}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.025em}h2{font-size:16px;margin-bottom:12px}.hint{font-size:12px;color:#4a6051;line-height:1.6}.top{height:64px;padding:0 24px;background:#233e31;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px}.top span{font-size:12px;color:#d1dfd0}.app{display:grid;grid-template-columns:minmax(820px,58fr) minmax(360px,42fr);height:calc(100dvh - 64px)}.sidebar{min-width:0;overflow:auto;padding:20px;border-right:1px solid #cad4c7;scrollbar-color:#829582 #edf1e9;scrollbar-width:thin}.section{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #cad4c7}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:flex;flex-direction:column;gap:5px;font-size:12px}label.check{flex-direction:row;align-items:center;margin:12px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tablewrap{overflow:auto;max-height:270px;scrollbar-color:#829582 #edf1e9}table{border-collapse:collapse;white-space:nowrap;width:100%;min-width:760px;table-layout:fixed}th:first-child{width:84px}th:nth-child(n+3):nth-child(-n+7){width:72px}th:nth-child(8){width:64px}th:last-child{width:72px}th{font-size:11px;color:#4a6051;text-align:left;font-weight:600;padding:6px 4px}td{border-top:1px solid #d4ddd0;padding:5px 4px}td input{width:100%;padding:6px}td input[type=checkbox]{width:24px}.delete{width:100%;padding:5px 4px;font-size:12px}#message{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0;font-size:12px}#message.error{color:#9b301d}#status{font-size:12px;color:#405747}#boxlist{padding-left:22px;font-size:12px;max-height:300px;overflow:auto}#boxlist li{overflow-wrap:anywhere;padding:6px 0;border-bottom:1px solid #d8dfd3}#boxlist li.future{opacity:.45}.swatch{display:inline-block;width:11px;height:11px;border:1px solid #1f2b23;margin-right:6px}.scenearea{min-width:0;display:flex;flex-direction:column;padding:18px;gap:12px;overflow:hidden}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#summary{font-size:13px;flex:1;text-align:right}#viewport{flex:1;min-height:300px;position:relative;background:#e7ece3;border:1px solid #cbd5c6;border-radius:8px;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#sceneNote{position:absolute;left:14px;bottom:12px;right:14px;font-size:12px;color:#3e5546;pointer-events:none}#tooltip{position:absolute;background:#213a2e;color:white;border-radius:5px;padding:8px 10px;max-width:250px;font-size:12px;white-space:pre-line;pointer-events:none;z-index:2}#tooltip[hidden]{display:none}.steps{display:flex;gap:10px;align-items:center}#step{flex:1;min-width:50px}#instruction{min-height:42px;font-size:13px}dialog{width:min(850px,94vw);max-height:90vh;border:1px solid #9dab98;border-radius:10px;padding:24px;background:#f7f8f3;color:#24382f;box-shadow:0 16px 60px #182b2340}dialog::backdrop{background:#172b2370}dialog textarea{display:block;width:100%;height:140px;margin:6px 0 0;white-space:pre}.dropzone{border:2px dashed #93a695;border-radius:8px;padding:14px;background:#eef3ec;margin:12px 0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.dropzone.drag{border-color:#216249;background:#dfece0}.dropzone-main{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fileinfo{font-size:13px;color:#1c4d39;font-weight:500;overflow-wrap:anywhere}.sheetwrap{flex-direction:row;align-items:center;gap:8px}.fileinfo[hidden],.sheetwrap[hidden]{display:none}.pastewrap{margin-top:10px}#importError{color:#9b301d;white-space:pre-line;font-size:12px;margin-top:6px}#cancel{display:none}button[hidden]{display:none!important}@media(max-width:1199px){.app{height:auto;grid-template-columns:1fr}.sidebar{overflow:visible;border-right:0;padding:16px}.scenearea{padding:16px;min-height:620px}#viewport{min-height:400px}.top{padding:0 16px}.top span{display:none}#summary{text-align:left;flex-basis:100%}}@media(max-width:450px){.steps{flex-wrap:wrap}#step{order:3;flex-basis:100%}.scenearea{min-height:600px}.toolbar button{padding:7px}dialog{padding:16px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -20,7 +20,7 @@
 <label class="check"><input id="weightOn" type="checkbox" checked>Учитывать ограничение веса</label>
 <p class="hint">Высота и вес относятся к грузу, без поддона. Поворот только горизонтальный. Опора от 75%. На хрупкий груз ничего не ставится.</p></section>
 <section class="section"><h2>Коробки заказа</h2><p class="hint">Одна единица количества — одна физическая коробка. Размеры в мм, вес одной коробки в кг. На узком экране таблицу можно прокрутить вправо.</p>
-<div class="actions"><button id="paste">Вставить из Excel / 1С</button><button id="demo">Демо</button></div>
+<div class="actions"><button id="paste">Импорт из Excel / CSV</button><button id="demo">Демо</button></div>
 <div class="tablewrap"><table><thead><tr><th>Артикул</th><th>Название</th><th>Длина</th><th>Ширина</th><th>Высота</th><th>Вес</th><th>Кол-во</th><th>Хрупкое</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
 <div class="actions"><button id="add">Добавить коробку</button><button class="primary" id="calculate">Рассчитать</button><button id="cancel">Остановить</button></div>
 <p id="status" role="status" aria-live="polite"></p><div id="message" role="alert"></div>
@@ -35,8 +35,9 @@
 <div id="instruction" aria-live="polite">Загружается демонстрационный заказ…</div>
 <p class="hint">X — длина, Y — ширина, Z — вверх от настила. В Three.js вертикаль Z отображается по оси Y. Проверьте план перед сборкой; при зазорах в настиле используйте сплошной опорный лист.</p>
 </section></main>
-<dialog id="importDialog" aria-labelledby="importTitle"><h2 id="importTitle">Вставить таблицу</h2><p class="hint">8 колонок: Артикул; Название; Длина; Ширина; Высота; Вес; Количество; Хрупкое.<br>Допустимы 7 колонок с общим артикулом/названием. Разделитель — табуляция, «;» или «,». Заголовок необязателен. Десятичная запятая поддерживается. Хрупкое: Да/Нет, true/false, 1/0.</p>
-<textarea id="pasteText" aria-label="Строки из Excel или 1С" placeholder="art-01;Сок;400;300;250;12,5;10;Нет"></textarea><label class="check"><input type="checkbox" id="replaceRows" checked>Заменить текущую таблицу</label><div id="importError" role="alert"></div><div class="actions"><button id="importApply" class="primary">Импортировать</button><button id="importClose">Отмена</button></div></dialog>
+<dialog id="importDialog" aria-labelledby="importTitle"><h2 id="importTitle">Импорт таблицы из Excel или CSV</h2><p class="hint">Загрузите файл <b>.xlsx, .xls, .csv, .tsv</b> или вставьте строки вручную. Порядок колонок может быть любым — по заголовкам (Артикул/Номенклатура, Длина, Ширина, Высота, Вес, Количество, Хрупкое) лишние столбцы игнорируются. Без заголовков ожидается 7 или 8 колонок.</p>
+<div id="dropzone" class="dropzone" tabindex="0"><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden><div class="dropzone-main"><button type="button" id="pickFile" class="primary">Выбрать файл Excel / CSV</button><button type="button" id="downloadTemplate">Скачать шаблон CSV</button></div><div class="hint">или перетащите файл сюда (до 5 МБ)</div><div id="fileInfo" class="fileinfo" hidden></div><label id="sheetWrap" class="sheetwrap" hidden>Лист Excel<select id="sheetSelect"></select></label></div>
+<label class="pastewrap">Или вставьте строки из Excel / 1С вручную<textarea id="pasteText" aria-label="Строки из Excel или 1С" placeholder="art-01;Сок;400;300;250;12,5;10;Нет"></textarea></label><label class="check"><input type="checkbox" id="replaceRows" checked>Заменить текущую таблицу</label><div id="importError" role="alert"></div><div class="actions"><button id="importApply" class="primary">Импортировать</button><button id="importClose">Отмена</button></div></dialog>
 <script id="packing">
 // Pure algorithm, also executed inside a Web Worker. API coordinates: Z up.
 function solveOrder(raw, progress = () => {}, validateOnly = false) {
@@ -147,42 +148,158 @@ function solveOrder(raw, progress = () => {}, validateOnly = false) {
   }
   return {order,pallet:p,pallets:winner,unplaced,packed_count:units.length,warnings:p.max_weight===null?['Вес не ограничен; неизвестный вес считается нулевым.']:[],algorithm:'Face-coordinate multi-start, 75% support, center over support, Z-up'};
 }
-function tableNumber(s){return Number(String(s).replace(/[\s\u00a0]/g,'').replace(',','.'));}
-function parseTableText(text) {
-  text=text.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+function tableNumber(s){
+  if(typeof s==='number')return s;
+  return Number(String(s??'').replace(/[\s\u00a0]/g,'').replace(',','.'));
+}
+function decodeTableBytes(buffer){
+  const bytes=buffer instanceof Uint8Array?buffer:new Uint8Array(buffer);
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes);}
+  catch{return new TextDecoder('windows-1251').decode(bytes);}
+}
+function normalizeHeader(cell){
+  return String(cell??'').trim().toLowerCase().replace(/ё/g,'е').replace(/[.,:;()[\]{}/\\-]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function matchHeaderField(text){
+  if(!text)return null;
+  if(/^(артикул|арт|код|id|sku)(\s|$)/.test(text))return 'id';
+  if(/^(название|наименование|номенклатура|товар|описание|позиция|name|title|product|item)(\s|$)/.test(text))return 'name';
+  if(/^(длина|дл|length)(\s|$)/.test(text)||/^l(\s+(мм|mm))?$/.test(text)||/^д(\s+(мм|mm))$/.test(text))return 'length';
+  if(/^(ширина|шир|width)(\s|$)/.test(text)||/^w(\s+(мм|mm))?$/.test(text)||/^ш(\s+(мм|mm))$/.test(text))return 'width';
+  if(/^(высота|выс|height)(\s|$)/.test(text)||/^h(\s+(мм|mm))?$/.test(text)||/^в(\s+(мм|mm))$/.test(text))return 'height';
+  if(/^(вес|масса|брутто|weight|mass)(\s|$)/.test(text)&&!/(итого|всего|общ|total)/.test(text))return 'weight';
+  if(/^(количество|кол\s*во|к\s*во|кол|коробки|коробок|упаковок|шт|штук|qty|quantity|count)(\s|$)/.test(text))return 'quantity';
+  if(/^(хрупк\S*|fragile)(\s|$)/.test(text))return 'is_fragile';
+  return null;
+}
+function detectHeaderRow(rows){
+  let best=null;
+  for(let r=0;r<Math.min(rows.length,15);r++){
+    const row=rows[r];
+    if(!row||!row.some(c=>String(c??'').trim()!==''))continue;
+    const map={};let matched=0;
+    for(let c=0;c<row.length;c++){
+      const field=matchHeaderField(normalizeHeader(row[c]));
+      if(!field)continue;
+      if(field==='name'&&map.name!==undefined&&map.id===undefined){map.id=map.name;map.name=c;matched++;}
+      else if(map[field]===undefined){map[field]=c;matched++;}
+    }
+    const dims=['length','width','height','quantity'].filter(k=>map[k]!==undefined).length;
+    if(matched>=3&&(dims>=2||(map.id!==undefined&&map.name!==undefined&&dims>=1))){
+      if(!best||matched>best.matched)best={index:r,map,matched};
+      if(dims===4&&(map.id!==undefined||map.name!==undefined))break;
+    }
+  }
+  return best;
+}
+function parseFragileCell(val,rowNum){
+  if(typeof val==='boolean')return val;
+  if(typeof val==='number'){
+    if(val===0)return false;
+    if(val===1)return true;
+    throw Error('Строка '+rowNum+': неизвестное значение Хрупкое.');
+  }
+  const f=String(val??'').trim().toLowerCase();
+  if(['','0','нет','false','ложь','no','-'].includes(f))return false;
+  if(['1','да','true','истина','yes','+'].includes(f))return true;
+  throw Error('Строка '+rowNum+': неизвестное значение Хрупкое.');
+}
+function splitTableText(text){
+  text=String(text??'').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
   // Detection and import use the same quote rules and skip empty records.
-  function readRows(delimiter, firstOnly=false) {
-    const rows=[];let row=[],cell='',quoted=false;
-    for(let i=0;i<=text.length;i++) {
+  function readRows(delimiter,limit=Infinity){
+    const rows=[];let row=[],cell='',quoted=false,lineNo=1,rowStart=1;
+    for(let i=0;i<=text.length;i++){
       const ch=i===text.length?'\n':text[i];
       if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else if(quoted||!cell.length)quoted=!quoted;else cell+=ch;}
       else if(ch===delimiter&&!quoted){row.push(cell.trim());cell='';}
       else if(ch==='\n'&&!quoted){
         row.push(cell.trim());
-        if(row.some(Boolean)){rows.push(row);if(firstOnly)return rows;}
-        row=[];cell='';
-      }
-      else cell+=ch;
+        if(row.some(Boolean)){rows.push({rowNum:rowStart,cells:row});if(rows.length>=limit)return rows;}
+        row=[];cell='';lineNo++;rowStart=lineNo;
+      }else{if(ch==='\n')lineNo++;cell+=ch;}
     }
     if(quoted){
-      if(!firstOnly)throw Error('Незакрытая кавычка в таблице.');
-      row.push(cell.trim());if(row.some(Boolean))rows.push(row);
+      if(limit===Infinity)throw Error('Незакрытая кавычка в таблице.');
+      row.push(cell.trim());if(row.some(Boolean))rows.push({rowNum:rowStart,cells:row});
     }
     return rows;
   }
-  const candidates=['\t',';',','].map(delimiter=>({delimiter,columns:readRows(delimiter,true)[0]?.length??0}));
-  const delimiter=(candidates.find(c=>[7,8].includes(c.columns)) ?? candidates.reduce((a,b)=>b.columns>a.columns?b:a)).delimiter;
-  const rows=readRows(delimiter);
-  if(rows.length && /^(артикул|артикул\s*\/\s*название|id|sku|код|номенклатура|товар|name)$/i.test(rows[0][0]))rows.shift();
-  if(!rows.length)throw Error('Вставьте хотя бы одну строку.');
-  return rows.map((r,i)=>{
-    if(r.length!==7 && r.length!==8)throw Error('Строка '+(i+1)+': требуется 7 или 8 колонок, получено '+r.length+'.');
-    if(r.length===7)r=[r[0],r[0],...r.slice(1)];
-    const f=r[7].toLowerCase();if(!['','0','1','да','нет','true','false','истина','ложь'].includes(f))throw Error('Строка '+(i+1)+': неизвестное значение Хрупкое.');
-    for(const j of [2,3,4,6])if(!r[j])throw Error('Строка '+(i+1)+': пустые размеры или количество.');
-    return {id:r[0],name:r[1]||r[0],length:tableNumber(r[2]),width:tableNumber(r[3]),height:tableNumber(r[4]),weight:r[5]?tableNumber(r[5]):0,quantity:tableNumber(r[6]),is_fragile:['1','да','true','истина'].includes(f)};
+  const candidates=['\t',';',','].map(delimiter=>{
+    const sample=readRows(delimiter,10);
+    const maxCols=sample.reduce((m,r)=>Math.max(m,r.cells.length),0);
+    const header=detectHeaderRow(sample.map(r=>r.cells));
+    return {delimiter,maxCols,headerScore:header?header.matched:0};
   });
+  const bestHeader=candidates.reduce((a,b)=>b.headerScore>a.headerScore?b:a);
+  const chosen=bestHeader.headerScore>0
+    ?bestHeader
+    :(candidates.find(c=>[7,8].includes(c.maxCols))??candidates.reduce((a,b)=>b.maxCols>a.maxCols?b:a));
+  return readRows(chosen.delimiter);
 }
+function parseTableRows(rawRows){
+  if(!Array.isArray(rawRows))throw Error('Не удалось прочитать строки таблицы.');
+  const isEmpty=v=>v===null||v===undefined||String(v).trim()==='';
+  const indexed=rawRows
+    .map((r,i)=>Array.isArray(r)?{rowNum:i+1,cells:r}:{rowNum:r?.rowNum??(i+1),cells:Array.isArray(r?.cells)?r.cells:[]})
+    .filter(({cells})=>cells.some(c=>!isEmpty(c)));
+  if(!indexed.length)throw Error('Вставьте хотя бы одну строку.');
+  const header=detectHeaderRow(indexed.map(x=>x.cells));
+  const items=[];
+  if(header){
+    const m=header.map,missing=[];
+    if(m.id===undefined&&m.name===undefined)missing.push('Артикул/Название');
+    if(m.length===undefined)missing.push('Длина');
+    if(m.width===undefined)missing.push('Ширина');
+    if(m.height===undefined)missing.push('Высота');
+    if(m.quantity===undefined)missing.push('Количество');
+    if(missing.length)throw Error('В заголовке таблицы не найдены обязательные колонки: '+missing.join(', ')+'.');
+    const dataRows=indexed.slice(header.index+1);
+    if(!dataRows.length)throw Error('В таблице нет строк с данными после заголовка.');
+    for(const {rowNum,cells} of dataRows){
+      const lRaw=cells[m.length],wRaw=cells[m.width],hRaw=cells[m.height],qRaw=cells[m.quantity];
+      if(isEmpty(lRaw)&&isEmpty(wRaw)&&isEmpty(hRaw)&&cells.some(c=>/^(итого|всего|total)([\s:.,]|$)/i.test(String(c??'').trim())))continue;
+      if(isEmpty(lRaw)||isEmpty(wRaw)||isEmpty(hRaw)||isEmpty(qRaw))throw Error('Строка '+rowNum+': пустые размеры или количество.');
+      const rawId=m.id!==undefined?String(cells[m.id]??'').trim():'';
+      const rawName=m.name!==undefined?String(cells[m.name]??'').trim():'';
+      const id=rawId||rawName,name=rawName||rawId;
+      if(!id)throw Error('Строка '+rowNum+': пустой артикул или название.');
+      const weightRaw=m.weight!==undefined?cells[m.weight]:'';
+      const fragileRaw=m.is_fragile!==undefined?cells[m.is_fragile]:'';
+      items.push({
+        id,name,
+        length:tableNumber(lRaw),width:tableNumber(wRaw),height:tableNumber(hRaw),
+        weight:isEmpty(weightRaw)?0:tableNumber(weightRaw),
+        quantity:tableNumber(qRaw),
+        is_fragile:parseFragileCell(fragileRaw,rowNum)
+      });
+    }
+  }else{
+    let maxCols=0;
+    for(const {cells} of indexed)for(let c=cells.length-1;c>=0;c--)if(!isEmpty(cells[c])){maxCols=Math.max(maxCols,c+1);break;}
+    for(const {rowNum,cells} of indexed){
+      let r=cells.map(c=>typeof c==='string'?c.trim():c);
+      if(r.length>maxCols&&r.length>8)r=r.slice(0,maxCols);
+      if(r.length!==7&&r.length!==8)throw Error('Строка '+rowNum+': требуется 7 или 8 колонок (или добавьте заголовки), получено '+r.length+'.');
+      if(r.length===7){
+        if(!Number.isFinite(tableNumber(r[1]))&&Number.isFinite(tableNumber(r[6])))r=[...r,''];
+        else r=[r[0],r[0],...r.slice(1)];
+      }
+      if(isEmpty(r[2])||isEmpty(r[3])||isEmpty(r[4])||isEmpty(r[6]))throw Error('Строка '+rowNum+': пустые размеры или количество.');
+      const id=String(r[0]??'').trim(),name=String(r[1]??'').trim()||id;
+      items.push({
+        id,name,
+        length:tableNumber(r[2]),width:tableNumber(r[3]),height:tableNumber(r[4]),
+        weight:isEmpty(r[5])?0:tableNumber(r[5]),
+        quantity:tableNumber(r[6]),
+        is_fragile:parseFragileCell(r[7],rowNum)
+      });
+    }
+  }
+  if(!items.length)throw Error('Вставьте хотя бы одну строку.');
+  return items;
+}
+function parseTableText(text){return parseTableRows(splitTableText(text));}
 function decodeOrder(encoded) {
   if(encoded.length>200000)throw Error('Данные в URL слишком велики. Используйте вставку таблицы.');
   let s=encoded.replace(/ /g,'+').replace(/-/g,'+').replace(/_/g,'/');
@@ -224,7 +341,104 @@ function render(){const p=current(),n=Number($('step').value);$('counter').textC
 $('calculate').onclick=calculate;$('add').onclick=()=>{row();markDirty();};$('demo').onclick=()=>{setOrder(demo);calculate();};$('weightOn').onchange=()=>{$('max_weight').disabled=!$('weightOn').checked;markDirty();};$('items').addEventListener('input',markDirty);for(const k of ['length','width','max_height','max_weight'])$(k).addEventListener('input',markDirty);
 $('cancel').onclick=()=>{generation++;worker?.terminate();worker=null;busy(false);$('status').textContent='Расчёт остановлен.';};$('palletSelect').onchange=selectPallet;$('step').oninput=render;$('back').onclick=()=>{$('step').value=Number($('step').value)-1;render();};$('next').onclick=()=>{$('step').value=Number($('step').value)+1;render();};$('iso').onclick=()=>window.sceneCamera(false);$('topView').onclick=()=>window.sceneCamera(true);
 $('export').onclick=()=>{if(!result||dirty)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='pallet-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-$('paste').onclick=()=>{$('importError').textContent='';$('importDialog').showModal();$('pasteText').focus();};$('importClose').onclick=()=>$('importDialog').close();$('importApply').onclick=()=>{try{const incoming=parseTableText($('pasteText').value),base=readOrder(),items=$('replaceRows').checked?incoming:[...base.items,...incoming];const order=solveOrder({...base,items},()=>{},true);setOrder(order);$('importDialog').close();calculate();}catch(e){$('importError').textContent=e.message;}};
+let xlsxPromise=null,importState=null;
+const MAX_IMPORT_BYTES=5*1024*1024;
+window.loadXlsx=async()=>{
+  if(!xlsxPromise){
+    xlsxPromise=(async()=>{
+      const mod=await import('https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs');
+      try{const cp=await import('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/cpexcel.full.mjs');mod.set_cptable?.(cp);}catch{}
+      return mod;
+    })().catch(e=>{xlsxPromise=null;throw e;});
+  }
+  return xlsxPromise;
+};
+function clearImportFile(){
+  importState=null;$('importFile').value='';
+  $('fileInfo').hidden=true;$('fileInfo').textContent='';
+  $('sheetWrap').hidden=true;$('sheetSelect').replaceChildren();
+}
+function previewImportedRows(){
+  if(!importState)return;
+  $('importError').textContent='';
+  try{
+    const incoming=parseTableRows(importState.rows);
+    const totalBoxes=incoming.reduce((s,b)=>s+(Number.isFinite(b.quantity)?b.quantity:0),0);
+    const base=readOrder(),items=$('replaceRows').checked?incoming:[...base.items,...incoming];
+    solveOrder({...base,items},()=>{},true);
+    $('fileInfo').textContent=`Файл «${importState.name}»: распознано ${incoming.length} поз., ${totalBoxes} кор. Нажмите «Импортировать».`;
+    $('fileInfo').hidden=false;
+  }catch(e){
+    $('fileInfo').textContent=`Файл «${importState.name}» загружен, проверьте ошибки:`;
+    $('fileInfo').hidden=false;$('importError').textContent=e.message;
+  }
+}
+async function handleImportFile(file){
+  if(!file)return;
+  $('importError').textContent='';
+  if(file.size>MAX_IMPORT_BYTES){clearImportFile();$('importError').textContent='Файл больше 5 МБ. Оставьте в таблице только нужный заказ (до 500 коробок).';return;}
+  const ext=file.name.includes('.')?file.name.split('.').pop().toLowerCase():'';
+  $('pasteText').value='';
+  try{
+    if(ext==='xlsx'||ext==='xls'){
+      $('fileInfo').textContent=`Чтение Excel «${file.name}»…`;$('fileInfo').hidden=false;
+      let XLSX;
+      try{XLSX=await window.loadXlsx();}
+      catch{throw Error('Не удалось загрузить парсер Excel с CDN. Проверьте интернет или сохраните таблицу в CSV (или вставьте через буфер).');}
+      const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+      if(!wb.SheetNames?.length)throw Error('В файле Excel нет листов.');
+      const sheets=new Map();
+      for(const name of wb.SheetNames)sheets.set(name,XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',blankrows:true}));
+      const select=$('sheetSelect');select.replaceChildren();
+      for(const name of wb.SheetNames){const o=document.createElement('option');o.value=name;o.textContent=name;select.append(o);}
+      let initialSheet=wb.SheetNames[0];
+      if(wb.SheetNames.length>1){
+        for(const name of wb.SheetNames){try{parseTableRows(sheets.get(name));initialSheet=name;break;}catch{}}
+      }
+      select.value=initialSheet;
+      $('sheetWrap').hidden=wb.SheetNames.length<=1;
+      importState={name:file.name,sheets,rows:sheets.get(initialSheet)};
+      previewImportedRows();
+    }else if(['csv','tsv','txt'].includes(ext)||!ext){
+      const text=decodeTableBytes(await file.arrayBuffer());
+      $('sheetWrap').hidden=true;$('sheetSelect').replaceChildren();
+      importState={name:file.name,sheets:null,rows:splitTableText(text)};
+      previewImportedRows();
+    }else{
+      throw Error('Неподдерживаемый формат файла. Поддерживаются .xlsx, .xls, .csv, .tsv, .txt.');
+    }
+  }catch(e){clearImportFile();$('importError').textContent=e.message;}
+}
+$('paste').onclick=()=>{$('importError').textContent='';clearImportFile();$('importDialog').showModal();$('pickFile').focus();};
+$('importClose').onclick=()=>{clearImportFile();$('importDialog').close();};
+$('pickFile').onclick=()=>$('importFile').click();
+$('importFile').onchange=e=>handleImportFile(e.target.files?.[0]);
+$('sheetSelect').onchange=()=>{if(!importState?.sheets)return;importState.rows=importState.sheets.get($('sheetSelect').value)||[];previewImportedRows();};
+$('replaceRows').onchange=previewImportedRows;
+$('pasteText').addEventListener('input',()=>{if(importState)clearImportFile();$('importError').textContent='';});
+$('downloadTemplate').onclick=()=>{
+  const csv='\uFEFFАртикул;Название;Длина, мм;Ширина, мм;Высота, мм;Вес, кг;Количество;Хрупкое\r\nart-01;Коробка с соком;400;300;250;12,5;10;Нет\r\nart-02;Стекло (хрупкое);600;400;300;3;4;Да\r\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='pallet-template.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+{const dz=$('dropzone');
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
+  dz.addEventListener('dragleave',e=>{if(!dz.contains(e.relatedTarget))dz.classList.remove('drag');});
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');const file=e.dataTransfer?.files?.[0];if(file)handleImportFile(file);});
+  dz.addEventListener('keydown',e=>{if(e.target===dz&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('importFile').click();}});
+}
+$('importApply').onclick=()=>{
+  try{
+    let incoming;
+    if(importState)incoming=parseTableRows(importState.rows);
+    else if($('pasteText').value.trim())incoming=parseTableText($('pasteText').value);
+    else throw Error('Выберите файл Excel / CSV или вставьте строки таблицы.');
+    const base=readOrder(),items=$('replaceRows').checked?incoming:[...base.items,...incoming];
+    const order=solveOrder({...base,items},()=>{},true);
+    setOrder(order);clearImportFile();$('importDialog').close();calculate();
+  }catch(e){$('importError').textContent=e.message;}
+};
 try{const param=new URLSearchParams(location.search).get('data');if(param!==null){setOrder(solveOrder(decodeOrder(param),()=>{},true));calculate();}else{setOrder(demo);calculate();}}catch(e){setOrder({pallet:demo.pallet,items:[]});message('Не удалось прочитать заказ из URL: '+e.message,true);$('instruction').textContent='Исправьте URL или загрузите демонстрационный заказ.';}
 </script>
 <script type="module">
