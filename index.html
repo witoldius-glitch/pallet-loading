@@ -35,7 +35,7 @@
 <div id="instruction" aria-live="polite">Загружается демонстрационный заказ…</div>
 <p class="hint">X — длина, Y — ширина, Z — вверх от настила. В Three.js вертикаль Z отображается по оси Y. Проверьте план перед сборкой; при зазорах в настиле используйте сплошной опорный лист.</p>
 </section></main>
-<dialog id="importDialog" aria-labelledby="importTitle"><h2 id="importTitle">Вставить таблицу</h2><p class="hint">8 колонок: Артикул; Название; Длина; Ширина; Высота; Вес; Количество; Хрупкое.<br>Допустимы 7 колонок с общим артикулом/названием. Разделитель — табуляция или «;». Заголовок необязателен. Десятичная запятая поддерживается. Хрупкое: Да/Нет, true/false, 1/0.</p>
+<dialog id="importDialog" aria-labelledby="importTitle"><h2 id="importTitle">Вставить таблицу</h2><p class="hint">8 колонок: Артикул; Название; Длина; Ширина; Высота; Вес; Количество; Хрупкое.<br>Допустимы 7 колонок с общим артикулом/названием. Разделитель — табуляция, «;» или «,». Заголовок необязателен. Десятичная запятая поддерживается. Хрупкое: Да/Нет, true/false, 1/0.</p>
 <textarea id="pasteText" aria-label="Строки из Excel или 1С" placeholder="art-01;Сок;400;300;250;12,5;10;Нет"></textarea><label class="check"><input type="checkbox" id="replaceRows" checked>Заменить текущую таблицу</label><div id="importError" role="alert"></div><div class="actions"><button id="importApply" class="primary">Импортировать</button><button id="importClose">Отмена</button></div></dialog>
 <script id="packing">
 // Pure algorithm, also executed inside a Web Worker. API coordinates: Z up.
@@ -88,8 +88,14 @@ function solveOrder(raw, progress = () => {}, validateOnly = false) {
     return ratio>=.75-E && center ? ratio : -1;
   }
   const lexLess=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]<b[i]-E)return true;if(a[i]>b[i]+E)return false;}return false;};
+  function coordinates(values) {
+    const result=[];
+    for(const v of [...values].map(v=>Math.abs(v)<=E?0:v).sort((a,b)=>a-b))
+      if(!result.length || v-result[result.length-1]>E)result.push(v);
+    return result;
+  }
   function position(unit, boxes, mode) {
-    const zs=[...new Set([0,...boxes.filter(b=>!b.is_fragile).map(b=>b.z+b.height)])].sort((a,b)=>a-b);
+    const zs=coordinates([0,...boxes.filter(b=>!b.is_fragile).map(b=>b.z+b.height)]);
     const orientations=unit.length===unit.width?[[unit.length,unit.width,false]]:[[unit.length,unit.width,false],[unit.width,unit.length,true]];
     for(const z of zs) {
       if(z+unit.height>p.max_height+E)continue;
@@ -98,13 +104,17 @@ function solveOrder(raw, progress = () => {}, validateOnly = false) {
         if(l>p.length+E || w>p.width+E)continue;
         const xs=new Set([0,p.length-l]),ys=new Set([0,p.width-w]);
         for(const b of boxes) {for(const x of [b.x,b.x+b.length,b.x-l,b.x+b.length-l])xs.add(x);for(const y of [b.y,b.y+b.width,b.y-w,b.y+b.width-w])ys.add(y);}
-        const X=[...xs].filter(x=>x>=-E&&x+l<=p.length+E).sort((a,b)=>a-b),Y=[...ys].filter(y=>y>=-E&&y+w<=p.width+E).sort((a,b)=>a-b);
-        for(const y of Y)for(const x of X) {
+        const X=coordinates([...xs].filter(x=>x>=-E&&x+l<=p.length+E)),Y=coordinates([...ys].filter(y=>y>=-E&&y+w<=p.width+E));
+        // Traverse in score order, then stop at the first feasible pair.
+        const outer=mode%2===0?Y:X,inner=mode%2===0?X:Y;
+        scan: for(const first of outer)for(const second of inner) {
+          const [x,y]=mode%2===0?[second,first]:[first,second];
           const a={...unit,x:Math.max(0,x),y:Math.max(0,y),z,length:l,width:w,rotated};
           const ratio=support(a,boxes);if(ratio<0)continue;
           const waste=p.length*p.width-Math.floor((p.length+E)/l)*Math.floor((p.width+E)/w)*l*w;
           const score=mode%2===0?[y,x,waste,-ratio]:[x,y,waste,-ratio];
           if(!best || lexLess(score,bestScore)){a.support_ratio=ratio;best=a;bestScore=score;}
+          break scan;
         }
       }
       if(best)return best;
@@ -129,26 +139,41 @@ function solveOrder(raw, progress = () => {}, validateOnly = false) {
     }
     for(let i=0;i<pallets.length;i++) {
       const t=pallets[i];t.id=i+1;t.used_height=Math.max(...t.boxes.map(b=>b.z+b.height));
-      t.volume_utilization=100*t.boxes.reduce((s,b)=>s+b.length*b.width*b.height,0)/(p.length*p.width*p.max_height);
+      t.total_weight=Number(t.total_weight.toFixed(6));
+      t.volume_utilization=Number((100*t.boxes.reduce((s,b)=>s+b.length*b.width*b.height,0)/(p.length*p.width*p.max_height)).toFixed(2));
     }
     const score=[pallets.length,pallets.reduce((s,t)=>s+t.used_height,0)];
     if(!winner || lexLess(score,winnerScore)){winner=pallets;winnerScore=score;}
   }
-  return {order,pallet:p,pallets:winner,unplaced,packed_count:units.length,algorithm:'Face-coordinate multi-start, 75% support, center over support, Z-up'};
+  return {order,pallet:p,pallets:winner,unplaced,packed_count:units.length,warnings:p.max_weight===null?['Вес не ограничен; неизвестный вес считается нулевым.']:[],algorithm:'Face-coordinate multi-start, 75% support, center over support, Z-up'};
 }
 function tableNumber(s){return Number(String(s).replace(/[\s\u00a0]/g,'').replace(',','.'));}
 function parseTableText(text) {
-  const delimiter=text.includes('\t')?'\t':';',rows=[];let row=[],cell='',quoted=false;
   text=text.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
-  for(let i=0;i<=text.length;i++) {
-    const ch=i===text.length?'\n':text[i];
-    if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else if(quoted||!cell.length)quoted=!quoted;else cell+=ch;}
-    else if(ch===delimiter&&!quoted){row.push(cell.trim());cell='';}
-    else if(ch==='\n'&&!quoted){row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell='';}
-    else cell+=ch;
+  // Detection and import use the same quote rules and skip empty records.
+  function readRows(delimiter, firstOnly=false) {
+    const rows=[];let row=[],cell='',quoted=false;
+    for(let i=0;i<=text.length;i++) {
+      const ch=i===text.length?'\n':text[i];
+      if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else if(quoted||!cell.length)quoted=!quoted;else cell+=ch;}
+      else if(ch===delimiter&&!quoted){row.push(cell.trim());cell='';}
+      else if(ch==='\n'&&!quoted){
+        row.push(cell.trim());
+        if(row.some(Boolean)){rows.push(row);if(firstOnly)return rows;}
+        row=[];cell='';
+      }
+      else cell+=ch;
+    }
+    if(quoted){
+      if(!firstOnly)throw Error('Незакрытая кавычка в таблице.');
+      row.push(cell.trim());if(row.some(Boolean))rows.push(row);
+    }
+    return rows;
   }
-  if(quoted)throw Error('Незакрытая кавычка в таблице.');
-  if(rows.length && /^(артикул|артикул\s*\/\s*название|id|sku|код)$/i.test(rows[0][0]))rows.shift();
+  const candidates=['\t',';',','].map(delimiter=>({delimiter,columns:readRows(delimiter,true)[0]?.length??0}));
+  const delimiter=(candidates.find(c=>[7,8].includes(c.columns)) ?? candidates.reduce((a,b)=>b.columns>a.columns?b:a)).delimiter;
+  const rows=readRows(delimiter);
+  if(rows.length && /^(артикул|артикул\s*\/\s*название|id|sku|код|номенклатура|товар|name)$/i.test(rows[0][0]))rows.shift();
   if(!rows.length)throw Error('Вставьте хотя бы одну строку.');
   return rows.map((r,i)=>{
     if(r.length!==7 && r.length!==8)throw Error('Строка '+(i+1)+': требуется 7 или 8 колонок, получено '+r.length+'.');
@@ -177,28 +202,30 @@ const demo={pallet:{length:1200,width:800,max_height:1800,max_weight:1000},items
 {id:'foam',name:'Лёгкий хрупкий товар',length:600,width:400,height:300,weight:1,quantity:3,is_fragile:true}]};
 function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':'';}
 function row(item={id:'box-'+Date.now()+'-'+$('items').children.length,name:'Коробка',length:400,width:300,height:250,weight:0,quantity:1,is_fragile:false}) {
+ item={...item,id:item.id??'',name:item.name??item.id??'',weight:item.weight??0,is_fragile:Boolean(item.is_fragile)};
  const tr=document.createElement('tr');for(const k of ['id','name','length','width','height','weight','quantity','is_fragile']){const td=document.createElement('td'),el=document.createElement('input');el.dataset.key=k;el.setAttribute('aria-label',k);el.type=k==='is_fragile'?'checkbox':['id','name'].includes(k)?'text':'number';if(el.type==='checkbox')el.checked=item[k];else{el.value=item[k];if(el.type==='number'){el.min=k==='weight'?0:1;el.step=k==='quantity'?1:'any';}}td.append(el);tr.append(td);}const td=document.createElement('td'),b=document.createElement('button');b.textContent='Удалить';b.className='delete';b.onclick=()=>{tr.remove();markDirty();};td.append(b);tr.append(td);$('items').append(tr);
 }
 function readOrder(){const pallet={};for(const k of ['length','width','max_height'])pallet[k]=Number($(k).value);pallet.max_weight=$('weightOn').checked?Number($('max_weight').value):null;const items=[...$('items').children].map(tr=>Object.fromEntries([...tr.querySelectorAll('input')].map(e=>[e.dataset.key,e.type==='checkbox'?e.checked:e.type==='number'?Number(e.value):e.value.trim()])));return {pallet,items};}
 function setOrder(order){if(!order?.pallet||!Array.isArray(order.items))throw Error('Нужны поля pallet и items.');for(const k of ['length','width','max_height'])$(k).value=order.pallet[k]??'';$('weightOn').checked=order.pallet.max_weight!=null;$('max_weight').value=order.pallet.max_weight??1000;$('max_weight').disabled=!$('weightOn').checked;$('items').replaceChildren();order.items.forEach(row);}
-function markDirty(){dirty=true;if(worker){worker.terminate();worker=null;generation++;busy(false);}$('export').disabled=true;$('status').textContent='Заказ изменён. Выполните расчёт заново; схема показывает предыдущий результат.';}
+function markDirty(){dirty=true;generation++;worker?.terminate();worker=null;busy(false);$('export').disabled=true;$('status').textContent='Заказ изменён. Выполните расчёт заново; схема показывает предыдущий результат.';}
 function busy(value){$('calculate').disabled=value;$('cancel').style.display=value?'inline-block':'none';}
 function calculate(){const order=readOrder(),token=++generation;if(worker)worker.terminate();worker=null;busy(true);message('');$('status').textContent='Поиск вариантов укладки…';
  const finish=data=>{if(token!==generation)return;busy(false);worker?.terminate();worker=null;result=data;dirty=false;showResult();};
  const fail=e=>{if(token!==generation)return;busy(false);worker?.terminate();worker=null;message('Расчёт не выполнен: '+e.message,true);$('status').textContent='Исправьте данные и повторите расчёт.';};
- try{const code='const solveOrder='+solveOrder.toString()+';onmessage=e=>{try{postMessage({result:solveOrder(e.data,p=>postMessage({progress:p}))})}catch(e){postMessage({error:e.message})}}';const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}worker.onmessage=e=>{if(token!==generation)return;if(e.data.progress){const p=e.data.progress;$('status').textContent=`Вариант ${p.attempt}/${p.attempts}: ${p.done}/${p.total} коробок`;}else if(e.data.error)fail(Error(e.data.error));else finish(e.data.result);};worker.onerror=()=>fail(Error('Не удалось запустить фоновый расчёт. Откройте файл в актуальном браузере.'));worker.postMessage(order);}catch(e){fail(e);}
+ const fallback=()=>{if(token!==generation)return;worker?.terminate();worker=null;setTimeout(()=>{if(token!==generation)return;try{finish(solveOrder(order));}catch(e){fail(e);}},0);};
+ try{const code='const solveOrder='+solveOrder.toString()+';onmessage=e=>{try{postMessage({result:solveOrder(e.data,p=>postMessage({progress:p}))})}catch(e){postMessage({error:e.message})}}';const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}worker.onmessage=e=>{if(token!==generation)return;if(e.data.progress){const p=e.data.progress;$('status').textContent=`Вариант ${p.attempt}/${p.attempts}: ${p.done}/${p.total} коробок`;}else if(e.data.error)fail(Error(e.data.error));else finish(e.data.result);};worker.onerror=e=>{e.preventDefault();fallback();};worker.postMessage(order);}catch(e){fallback();}
 }
 function current(){return result?.pallets[Number($('palletSelect').value)];}
 function color(id){const ids=result?.order.items.map(b=>b.id)||[];return `hsl(${(25+Math.max(0,ids.indexOf(id))*137.508)%360},52%,54%)`;}
 window.boxColor=color;
-function showResult(){const select=$('palletSelect');select.replaceChildren();result.pallets.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1} из ${result.pallets.length}`;select.append(o);});select.disabled=!result.pallets.length;$('export').disabled=false;$('status').textContent=`Коробок: ${result.packed_count}. Паллет: ${result.pallets.length}.`;message(result.unplaced.map(b=>`${b.id}: не размещено ${b.quantity} шт. — ${b.reason}`).join('\n'),result.unplaced.length>0);selectPallet();}
+function showResult(){const select=$('palletSelect');select.replaceChildren();result.pallets.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1} из ${result.pallets.length}`;select.append(o);});select.disabled=!result.pallets.length;$('export').disabled=false;$('status').textContent=`Коробок: ${result.packed_count}. Паллет: ${result.pallets.length}.`;message([...result.unplaced.map(b=>`${b.id}: не размещено ${b.quantity} шт. — ${b.reason}`),...(result.warnings??[])].join('\n'),result.unplaced.length>0);selectPallet();}
 function selectPallet(){const p=current();$('step').max=p?.boxes.length||0;$('step').value=$('step').max;$('step').disabled=!p;render();window.sceneUpdate(true);}
 function render(){const p=current(),n=Number($('step').value);$('counter').textContent=`${n} / ${p?.boxes.length||0}`;$('back').disabled=!p||!n;$('next').disabled=!p||n>=p.boxes.length;$('summary').textContent=p?`${p.total_weight.toLocaleString('ru-RU',{maximumFractionDigits:2})} кг · высота ${p.used_height} мм · объём ${p.volume_utilization.toFixed(1)}%`:'Нет размещённых коробок';$('boxlist').replaceChildren();for(const b of p?.boxes||[]){const li=document.createElement('li'),sw=document.createElement('span');sw.className='swatch';sw.style.background=color(b.id);li.className=b.step>n?'future':'';li.append(sw,document.createTextNode(`${b.name} (${b.id} #${b.instance})${b.is_fragile?' · Хрупкое':''}`),document.createElement('br'),document.createTextNode(`${b.length}×${b.width}×${b.height} мм · ${b.weight} кг · X=${b.x}, Y=${b.y}, Z=${b.z} · опора ${Math.round(b.support_ratio*100)}%`));$('boxlist').append(li);}const b=p?.boxes[n-1];$('instruction').textContent=b?`Шаг ${n}. ${b.name} #${b.instance}: X=${b.x}, Y=${b.y}, Z=${b.z} мм. Основание ${b.length}×${b.width} мм${b.rotated?' — повернуть на 90°':''}.${b.is_fragile?' Хрупкое: ничего сверху.':''}`:p?'Пустой поддон. Начните с первого шага.':'Нет коробок для отображения.';window.sceneUpdate(false);}
 $('calculate').onclick=calculate;$('add').onclick=()=>{row();markDirty();};$('demo').onclick=()=>{setOrder(demo);calculate();};$('weightOn').onchange=()=>{$('max_weight').disabled=!$('weightOn').checked;markDirty();};$('items').addEventListener('input',markDirty);for(const k of ['length','width','max_height','max_weight'])$(k).addEventListener('input',markDirty);
 $('cancel').onclick=()=>{generation++;worker?.terminate();worker=null;busy(false);$('status').textContent='Расчёт остановлен.';};$('palletSelect').onchange=selectPallet;$('step').oninput=render;$('back').onclick=()=>{$('step').value=Number($('step').value)-1;render();};$('next').onclick=()=>{$('step').value=Number($('step').value)+1;render();};$('iso').onclick=()=>window.sceneCamera(false);$('topView').onclick=()=>window.sceneCamera(true);
 $('export').onclick=()=>{if(!result||dirty)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='pallet-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-$('paste').onclick=()=>{$('importError').textContent='';$('importDialog').showModal();$('pasteText').focus();};$('importClose').onclick=()=>$('importDialog').close();$('importApply').onclick=()=>{try{const incoming=parseTableText($('pasteText').value),base=readOrder(),items=$('replaceRows').checked?incoming:[...base.items,...incoming];solveOrder({...base,items},()=>{},true);setOrder({...base,items});$('importDialog').close();calculate();}catch(e){$('importError').textContent=e.message;}};
-try{const param=new URLSearchParams(location.search).get('data');if(param!==null){setOrder(decodeOrder(param));calculate();}else{setOrder(demo);calculate();}}catch(e){setOrder({pallet:demo.pallet,items:[]});message('Не удалось прочитать заказ из URL: '+e.message,true);$('instruction').textContent='Исправьте URL или загрузите демонстрационный заказ.';}
+$('paste').onclick=()=>{$('importError').textContent='';$('importDialog').showModal();$('pasteText').focus();};$('importClose').onclick=()=>$('importDialog').close();$('importApply').onclick=()=>{try{const incoming=parseTableText($('pasteText').value),base=readOrder(),items=$('replaceRows').checked?incoming:[...base.items,...incoming];const order=solveOrder({...base,items},()=>{},true);setOrder(order);$('importDialog').close();calculate();}catch(e){$('importError').textContent=e.message;}};
+try{const param=new URLSearchParams(location.search).get('data');if(param!==null){setOrder(solveOrder(decodeOrder(param),()=>{},true));calculate();}else{setOrder(demo);calculate();}}catch(e){setOrder({pallet:demo.pallet,items:[]});message('Не удалось прочитать заказ из URL: '+e.message,true);$('instruction').textContent='Исправьте URL или загрузите демонстрационный заказ.';}
 </script>
 <script type="module">
 try {
